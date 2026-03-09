@@ -1,0 +1,35 @@
+{
+  "boardId": "main",
+  "title": "Advanced Team Kanban",
+  "columns": [
+    {
+      "id": "todo",
+      "title": "To Do",
+      "wipLimit": 0
+    },
+    {
+      "id": "doing",
+      "title": "In Progress",
+      "wipLimit": 8
+    },
+    {
+      "id": "review",
+      "title": "Review",
+      "wipLimit": 6
+    },
+    {
+      "id": "done",
+      "title": "Done",
+      "wipLimit": 0
+    }
+  ],
+  "cards": [],
+  "activity": [
+    {
+      "id": "act_seed",
+      "text": "Board initialized",
+      "at": "2026-03-10T00:00:00.000Z",
+      "user": "system"
+    }
+  ]
+}

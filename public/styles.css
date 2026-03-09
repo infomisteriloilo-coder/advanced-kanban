@@ -1,0 +1,275 @@
+:root {
+  --bg: #f6f4ed;
+  --ink: #182230;
+  --muted: #5d697b;
+  --panel: #fffdf8;
+  --line: #dbcfae;
+  --accent: #0f766e;
+  --danger: #b42318;
+  --high: #d92d20;
+  --medium: #b54708;
+  --low: #027a48;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1000px 300px at 90% -10%, #f8eecf 0%, transparent 65%),
+    linear-gradient(180deg, #ece8db 0%, var(--bg) 100%);
+}
+
+.app-shell {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+#meta {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.top-controls {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(180px, 220px));
+}
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #b7c1d0;
+  color: inherit;
+  background: #fff;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  color: #fff;
+  font-weight: 600;
+  background: var(--accent);
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.members-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.member-pill {
+  border: 1px solid var(--line);
+  background: #f7f1dc;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.86rem;
+}
+
+#capacity {
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.column-creator form {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 1fr);
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.column {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 10px;
+  min-height: 480px;
+  padding: 10px;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.column-title {
+  font-weight: 700;
+}
+
+.column-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.column-list {
+  min-height: 160px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.column-list.over {
+  outline: 2px dashed #9fb3d7;
+  border-radius: 10px;
+}
+
+.create-card {
+  display: grid;
+  gap: 8px;
+}
+
+.card {
+  border: 1px solid #d8d2bf;
+  border-radius: 12px;
+  padding: 10px;
+  background: #fffdf6;
+  cursor: grab;
+}
+
+.card h4 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.badge {
+  font-size: 0.74rem;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #edf2f8;
+}
+
+.badge.high {
+  background: #fce7e6;
+  color: var(--high);
+}
+
+.badge.medium {
+  background: #fff1e8;
+  color: var(--medium);
+}
+
+.badge.low {
+  background: #e7f8ee;
+  color: var(--low);
+}
+
+.card small {
+  color: var(--muted);
+}
+
+.activity ul,
+.comments ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.activity li,
+.comments li {
+  border-bottom: 1px dashed #dad4c2;
+  padding: 8px 0;
+  font-size: 0.88rem;
+}
+
+.activity li:last-child,
+.comments li:last-child {
+  border-bottom: 0;
+}
+
+dialog {
+  border: 0;
+  border-radius: 14px;
+  width: min(560px, 94vw);
+  padding: 16px;
+}
+
+dialog::backdrop {
+  background: rgba(8, 18, 29, 0.45);
+}
+
+menu {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.comments {
+  margin-top: 12px;
+}
+
+#comment-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .top-controls {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .column-creator form {
+    grid-template-columns: 1fr;
+  }
+}

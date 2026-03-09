@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Kanban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1 id="board-title">Advanced Team Kanban</h1>
+        <p id="meta"></p>
+      </div>
+      <div class="top-controls">
+        <input id="search" type="search" placeholder="Search cards" />
+        <select id="priority-filter">
+          <option value="all">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <input id="assignee-filter" type="text" placeholder="Assignee filter" />
+      </div>
+    </header>
+
+    <section class="members-panel">
+      <strong>Online members</strong>
+      <div id="members"></div>
+      <div id="capacity"></div>
+    </section>
+
+    <section class="column-creator panel">
+      <h2>Add column</h2>
+      <form id="column-form">
+        <input id="new-column-title" required maxlength="40" placeholder="Column title" />
+        <input id="new-column-wip" type="number" min="0" max="20" value="0" placeholder="WIP limit" />
+        <button type="submit">Add column</button>
+      </form>
+    </section>
+
+    <main id="board" class="board"></main>
+
+    <aside class="panel activity">
+      <h2>Activity log</h2>
+      <ul id="activity-list"></ul>
+    </aside>
+  </div>
+
+  <dialog id="join-dialog">
+    <form id="join-form" method="dialog">
+      <h2>Join board</h2>
+      <p>Use your display name to collaborate in real time.</p>
+      <input id="display-name" maxlength="40" required placeholder="Display name" />
+      <button type="submit">Join</button>
+    </form>
+  </dialog>
+
+  <dialog id="card-dialog">
+    <form id="card-form" method="dialog">
+      <h2>Edit card</h2>
+      <input id="card-title" required maxlength="120" placeholder="Card title" />
+      <textarea id="card-description" maxlength="1000" placeholder="Description"></textarea>
+      <label>Assignees (comma separated)</label>
+      <input id="card-assignees" maxlength="400" placeholder="Alex, Jordan" />
+      <label>Priority</label>
+      <select id="card-priority">
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <label>Due date</label>
+      <input id="card-due" type="date" />
+      <label>Tags (comma separated)</label>
+      <input id="card-tags" maxlength="240" placeholder="backend, release" />
+      <menu>
+        <button type="button" id="delete-card" class="danger">Delete</button>
+        <button type="submit">Save</button>
+      </menu>
+    </form>
+
+    <section class="comments">
+      <h3>Comments</h3>
+      <ul id="comment-list"></ul>
+      <form id="comment-form">
+        <input id="comment-input" maxlength="300" required placeholder="Write a comment" />
+        <button type="submit">Post</button>
+      </form>
+    </section>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
